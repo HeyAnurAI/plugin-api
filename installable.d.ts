@@ -14,9 +14,10 @@ import type { TaskTracker } from "./tracker.js";
  * feed, and the context's `panel`, `page` and `onPage`. 4 added the context's
  * `voice` and `ask`, and a panel setting that `needs` voice. 5 added who
  * answers `ask` (the panel's `agent` piece and `ask`'s `pick`), and a text
- * setting of several lines.
+ * setting of several lines. 6 added the context's `trash`, a list row's
+ * `remove` and a button's `icon`.
  */
-export declare const RUNTIME_API = 5;
+export declare const RUNTIME_API = 6;
 /**
  * A setting Anur draws for a plugin, per folder. With `panel`, it is set in
  * the plugin's panel only, and Settings doesn't list it a second time.
@@ -70,6 +71,7 @@ export declare const PanelPiece: z.ZodDiscriminatedUnion<[z.ZodObject<{
         action: z.ZodString;
         label: z.ZodString;
         primary: z.ZodOptional<z.ZodBoolean>;
+        icon: z.ZodOptional<z.ZodLiteral<"trash">>;
     }, z.core.$strip>>;
 }, z.core.$strip>, z.ZodObject<{
     type: z.ZodLiteral<"steps">;
@@ -96,6 +98,10 @@ export declare const PanelPiece: z.ZodDiscriminatedUnion<[z.ZodObject<{
     type: z.ZodLiteral<"list">;
     title: z.ZodOptional<z.ZodString>;
     action: z.ZodString;
+    remove: z.ZodOptional<z.ZodObject<{
+        action: z.ZodString;
+        label: z.ZodString;
+    }, z.core.$strip>>;
     rows: z.ZodArray<z.ZodObject<{
         id: z.ZodString;
         label: z.ZodString;
@@ -121,6 +127,7 @@ export declare const PanelPieces: z.ZodArray<z.ZodDiscriminatedUnion<[z.ZodObjec
         action: z.ZodString;
         label: z.ZodString;
         primary: z.ZodOptional<z.ZodBoolean>;
+        icon: z.ZodOptional<z.ZodLiteral<"trash">>;
     }, z.core.$strip>>;
 }, z.core.$strip>, z.ZodObject<{
     type: z.ZodLiteral<"steps">;
@@ -147,6 +154,10 @@ export declare const PanelPieces: z.ZodArray<z.ZodDiscriminatedUnion<[z.ZodObjec
     type: z.ZodLiteral<"list">;
     title: z.ZodOptional<z.ZodString>;
     action: z.ZodString;
+    remove: z.ZodOptional<z.ZodObject<{
+        action: z.ZodString;
+        label: z.ZodString;
+    }, z.core.$strip>>;
     rows: z.ZodArray<z.ZodObject<{
         id: z.ZodString;
         label: z.ZodString;
@@ -380,6 +391,8 @@ export type PluginContext = {
     };
     /** Opens a web address in the person's browser, as a sign-in does. */
     openExternal(url: string): Promise<void>;
+    /** Moves a file or folder to the Trash, where it can be put back; rejects where there's none. */
+    trash(file: string): Promise<void>;
     /**
      * Optional, from apps that have it: hears notices said live on a channel of Anur's
      * backend, such as `/linear/<workspace>/*` when a webhook says an issue changed. A

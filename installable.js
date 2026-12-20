@@ -13,9 +13,10 @@ import { z } from "zod";
  * feed, and the context's `panel`, `page` and `onPage`. 4 added the context's
  * `voice` and `ask`, and a panel setting that `needs` voice. 5 added who
  * answers `ask` (the panel's `agent` piece and `ask`'s `pick`), and a text
- * setting of several lines.
+ * setting of several lines. 6 added the context's `trash`, a list row's
+ * `remove` and a button's `icon`.
  */
-export const RUNTIME_API = 5;
+export const RUNTIME_API = 6;
 /**
  * A setting Anur draws for a plugin, per folder. With `panel`, it is set in
  * the plugin's panel only, and Settings doesn't list it a second time.
@@ -84,6 +85,8 @@ export const PanelPiece = z.discriminatedUnion("type", [
             action: z.string().max(60),
             label: z.string().min(1).max(40),
             primary: z.boolean().optional(),
+            /** Drawn as this icon alone, its label said on hover and to screen readers. */
+            icon: z.literal("trash").optional(),
         }))
             .min(1)
             .max(3),
@@ -112,6 +115,8 @@ export const PanelPiece = z.discriminatedUnion("type", [
         type: z.literal("list"),
         title: z.string().max(60).optional(),
         action: z.string().max(60),
+        /** A trash icon on each row, shown on hover: a press runs `action` with the row's id. */
+        remove: z.object({ action: z.string().max(60), label: z.string().min(1).max(40) }).optional(),
         rows: z
             .array(z.object({
             id: z.string().min(1).max(400),
