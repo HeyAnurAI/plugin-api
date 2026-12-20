@@ -169,6 +169,13 @@ export type PluginPage = {
     path: string;
     read(): Promise<string>;
 };
+/** Where Anur runs plugins: its Mac and Windows apps, and the web map (in Connect). */
+export declare const PluginPlatform: z.ZodEnum<{
+    mac: "mac";
+    windows: "windows";
+    web: "web";
+}>;
+export type PluginPlatform = z.infer<typeof PluginPlatform>;
 /** One plugin as the feed lists it. */
 export declare const FeedPlugin: z.ZodObject<{
     id: z.ZodString;
@@ -176,6 +183,11 @@ export declare const FeedPlugin: z.ZodObject<{
     what: z.ZodString;
     version: z.ZodString;
     apiVersion: z.ZodNumber;
+    platforms: z.ZodOptional<z.ZodArray<z.ZodEnum<{
+        mac: "mac";
+        windows: "windows";
+        web: "web";
+    }>>>;
     icon: z.ZodOptional<z.ZodString>;
     kind: z.ZodLiteral<"standard">;
     file: z.ZodString;
@@ -233,6 +245,11 @@ export declare const Feed: z.ZodObject<{
         what: z.ZodString;
         version: z.ZodString;
         apiVersion: z.ZodNumber;
+        platforms: z.ZodOptional<z.ZodArray<z.ZodEnum<{
+            mac: "mac";
+            windows: "windows";
+            web: "web";
+        }>>>;
         icon: z.ZodOptional<z.ZodString>;
         kind: z.ZodLiteral<"standard">;
         file: z.ZodString;
