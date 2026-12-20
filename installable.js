@@ -132,9 +132,13 @@ export const PanelPiece = z.discriminatedUnion("type", [
 ]);
 /** A whole panel: at most 24 pieces. */
 export const PanelPieces = z.array(PanelPiece).max(24);
-/** Who answers a plugin's question, as an `agent` piece keeps it: the agent, and its choices by the agent's own names. */
+/**
+ * Who answers a plugin's question, as an `agent` piece keeps it: the agent, and its choices by
+ * the agent's own names. With no agent, the choices are for whichever agent a new chat runs on:
+ * a plugin names its own starting choices this way, as its setting's default.
+ */
 export const AgentPick = z.object({
-    agent: z.string().min(1).max(40),
+    agent: z.string().min(1).max(40).optional(),
     picks: z.array(z.object({ id: z.string().max(100), value: z.string().max(200) })).max(8),
 });
 /** An `agent` piece's kept text read back; null when nothing was picked, or it isn't one. */

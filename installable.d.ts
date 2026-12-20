@@ -168,9 +168,13 @@ export declare const PanelPieces: z.ZodArray<z.ZodDiscriminatedUnion<[z.ZodObjec
         detail: z.ZodOptional<z.ZodString>;
     }, z.core.$strip>>;
 }, z.core.$strip>], "type">>;
-/** Who answers a plugin's question, as an `agent` piece keeps it: the agent, and its choices by the agent's own names. */
+/**
+ * Who answers a plugin's question, as an `agent` piece keeps it: the agent, and its choices by
+ * the agent's own names. With no agent, the choices are for whichever agent a new chat runs on:
+ * a plugin names its own starting choices this way, as its setting's default.
+ */
 export declare const AgentPick: z.ZodObject<{
-    agent: z.ZodString;
+    agent: z.ZodOptional<z.ZodString>;
     picks: z.ZodArray<z.ZodObject<{
         id: z.ZodString;
         value: z.ZodString;
