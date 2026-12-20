@@ -13,8 +13,8 @@ import { z } from "zod";
  * feed, and the context's `panel`, `page` and `onPage`. 4 added the context's
  * `voice` and `ask`, and a panel setting that `needs` voice. 5 added who
  * answers `ask` (the panel's `agent` piece and `ask`'s `pick`), and a text
- * setting of several lines. 6 added the context's `trash`, a list row's
- * `remove` and a button's `icon`.
+ * setting of several lines. 6 added the context's `trash`, `ask`'s `tokens`,
+ * a list row's `remove`, a button's `icon`, buttons' `note` and a quiet text.
  */
 export const RUNTIME_API = 6;
 /**
@@ -60,6 +60,8 @@ export const PanelPiece = z.discriminatedUnion("type", [
         type: z.literal("text"),
         label: z.string().max(80).optional(),
         value: z.string().max(400),
+        /** Drawn small and grey, as a note about what's above it. */
+        quiet: z.boolean().optional(),
     }),
     /**
      * One of the plugin's declared settings, drawn as Settings draws it. With
@@ -90,6 +92,8 @@ export const PanelPiece = z.discriminatedUnion("type", [
         }))
             .min(1)
             .max(3),
+        /** A few quiet words beside the buttons, such as what a press will cost. */
+        note: z.string().max(40).optional(),
     }),
     /** Work under way: each step's state, and how far along the whole is, 0 to 1. */
     z.object({

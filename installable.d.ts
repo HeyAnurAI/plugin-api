@@ -14,8 +14,8 @@ import type { TaskTracker } from "./tracker.js";
  * feed, and the context's `panel`, `page` and `onPage`. 4 added the context's
  * `voice` and `ask`, and a panel setting that `needs` voice. 5 added who
  * answers `ask` (the panel's `agent` piece and `ask`'s `pick`), and a text
- * setting of several lines. 6 added the context's `trash`, a list row's
- * `remove` and a button's `icon`.
+ * setting of several lines. 6 added the context's `trash`, `ask`'s `tokens`,
+ * a list row's `remove`, a button's `icon`, buttons' `note` and a quiet text.
  */
 export declare const RUNTIME_API = 6;
 /**
@@ -58,6 +58,7 @@ export declare const PanelPiece: z.ZodDiscriminatedUnion<[z.ZodObject<{
     type: z.ZodLiteral<"text">;
     label: z.ZodOptional<z.ZodString>;
     value: z.ZodString;
+    quiet: z.ZodOptional<z.ZodBoolean>;
 }, z.core.$strip>, z.ZodObject<{
     type: z.ZodLiteral<"setting">;
     key: z.ZodString;
@@ -73,6 +74,7 @@ export declare const PanelPiece: z.ZodDiscriminatedUnion<[z.ZodObject<{
         primary: z.ZodOptional<z.ZodBoolean>;
         icon: z.ZodOptional<z.ZodLiteral<"trash">>;
     }, z.core.$strip>>;
+    note: z.ZodOptional<z.ZodString>;
 }, z.core.$strip>, z.ZodObject<{
     type: z.ZodLiteral<"steps">;
     steps: z.ZodArray<z.ZodObject<{
@@ -114,6 +116,7 @@ export declare const PanelPieces: z.ZodArray<z.ZodDiscriminatedUnion<[z.ZodObjec
     type: z.ZodLiteral<"text">;
     label: z.ZodOptional<z.ZodString>;
     value: z.ZodString;
+    quiet: z.ZodOptional<z.ZodBoolean>;
 }, z.core.$strip>, z.ZodObject<{
     type: z.ZodLiteral<"setting">;
     key: z.ZodString;
@@ -129,6 +132,7 @@ export declare const PanelPieces: z.ZodArray<z.ZodDiscriminatedUnion<[z.ZodObjec
         primary: z.ZodOptional<z.ZodBoolean>;
         icon: z.ZodOptional<z.ZodLiteral<"trash">>;
     }, z.core.$strip>>;
+    note: z.ZodOptional<z.ZodString>;
 }, z.core.$strip>, z.ZodObject<{
     type: z.ZodLiteral<"steps">;
     steps: z.ZodArray<z.ZodObject<{
@@ -367,10 +371,12 @@ export type PluginContext = {
      * agent answered in time (three minutes unless `timeoutMs` says). `pick` is
      * what an `agent` piece kept: that agent answers, on those choices where it
      * still offers them. With none, the agent a new chat would run on.
+     * `tokens` hears what the answer took in all, in and out, when the agent says.
      */
     ask(text: string, opts?: {
         timeoutMs?: number;
         pick?: string;
+        tokens?: (count: number) => void;
     }): Promise<string | null>;
     /** A note to the person, once. */
     notify(text: string, tone?: "info" | "warn"): void;

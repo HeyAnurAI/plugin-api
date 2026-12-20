@@ -1,6 +1,6 @@
 {
   "name": "@anur/plugin-api",
-  "version": "6.0.0",
+  "version": "6.1.0",
   "description": "What an Anur plugin may use of Anur. Generated from Anur's core.",
   "type": "module",
   "types": "./index.d.ts",
